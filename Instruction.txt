@@ -1,0 +1,39 @@
+This instruction goes over how to try runnning this program with one example.
+
+
+Step 1: Run interactive_dataset_generation.py, to select resistance and capacitance range for each circuit condition (normal, R too high, R too low, C too high, C too low), the noise level for voltage and current, and the number of samples generated for each condition.
+
+    For example:
+
+    Condition	    R min	R max	C min (uF)	C max (uF)
+    Normal	        9000	11000	90	        110
+    R too high	    15000	20000	90	        110
+    R too low	    5000	7000	90	        110
+    C too high	    9000	11000	150	        200
+    C too low	    9000	11000	50	        70
+
+    Voltage noise standard deviation (V): 0.01
+    Current noise standard deviation (A): 0.00001 (10uA)
+
+    Number of samples per condition: 200
+
+    Samples generated will be stored in interactive_rc_dataset.csv
+
+
+Step 2: Run interactive_model_training.py, to train the random forest and evaluate model accuracy.
+
+    The trained model will be saved in rc_fault_model.pkl
+
+
+Step 3: Run generate_test_sample.py, to generate a new RC circuit test sample by customizing the resistance and capacitance.
+
+    For example:
+        
+        R=15000 (Ohms), C=100 (uF)
+
+    The test sample generated will be stored in test_samples.csv
+
+
+Step 4: Run circuit_fault_prediction.py, which uses the trained model to predict which circuit condition that the test sample from Step 3 falls under.
+
+    In this example, the output should be "R too high".
